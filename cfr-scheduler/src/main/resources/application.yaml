@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: CFR-data-aggregator
+  main:
+    web-application-type: none
+    keep-alive: true
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://localhost:5432/cfr}"
+    driver-class-name: org.postgresql.Driver
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:postgres}"
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+logging:
+  threshold:
+    console: "ERROR"
+
+cfr-api:
+  base-url: "${CFR_API_BASE_URL:http://localhost:8080}"
